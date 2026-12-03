@@ -1,0 +1,68 @@
+{
+  "id": "_generic",
+  "label": "Reglas generales",
+  "always": true,
+  "match": { "terms": [], "min_hits": 0 },
+  "expected": [
+    {
+      "key": "descripcion_suficiente",
+      "label": "Descripción con contenido real",
+      "question": "¿Qué es exactamente este producto?",
+      "weight": 9,
+      "accept": ["text_length"],
+      "min_words": 40,
+      "explain": "Una descripción de menos de 40 palabras no responde casi ninguna duda de compra y obliga al visitante a buscar la información fuera de tu tienda."
+    },
+    {
+      "key": "descripcion_corta",
+      "label": "Descripción corta",
+      "question": "¿Para qué sirve, en una línea?",
+      "weight": 5,
+      "accept": ["short_length"],
+      "min_words": 10,
+      "explain": "La descripción corta es lo primero que se lee junto al botón de compra."
+    },
+    {
+      "key": "imagen_principal",
+      "label": "Imagen principal",
+      "question": "¿Cómo es físicamente?",
+      "weight": 10,
+      "accept": ["main_image"],
+      "explain": "Un producto sin imagen prácticamente no se vende."
+    },
+    {
+      "key": "galeria",
+      "label": "Imágenes adicionales",
+      "question": "¿Puedo verlo desde otros ángulos?",
+      "weight": 6,
+      "accept": ["gallery"],
+      "min_gallery": 2,
+      "explain": "Menos de dos imágenes adicionales deja muchas dudas visuales sin resolver."
+    },
+    {
+      "key": "atributos_minimos",
+      "label": "Atributos estructurados",
+      "question": "¿Cuáles son sus características?",
+      "weight": 8,
+      "accept": ["fact_count"],
+      "min_facts": 3,
+      "explain": "Sin atributos estructurados no se puede filtrar, comparar ni responder con precisión: todo depende de que el dato esté escrito dentro del texto."
+    },
+    {
+      "key": "sku",
+      "label": "Referencia o SKU",
+      "question": "¿Cuál es la referencia exacta?",
+      "weight": 4,
+      "accept": ["attribute"],
+      "explain": "La referencia es clave cuando el comprador compara con otra tienda o busca compatibilidad."
+    },
+    {
+      "key": "marca",
+      "label": "Marca o fabricante",
+      "question": "¿De qué marca es?",
+      "weight": 6,
+      "accept": ["attribute", "text"],
+      "explain": "La marca es uno de los filtros y criterios de confianza más usados."
+    }
+  ]
+}

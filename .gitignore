@@ -1,0 +1,23 @@
+# Dependencias
+/node_modules/
+/vendor/
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# Artefactos de empaquetado
+*.zip
+/build/
+/dist/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Editores
+/.idea/
+/.vscode/
+*.swp

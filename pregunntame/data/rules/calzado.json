@@ -1,0 +1,147 @@
+{
+  "id": "calzado",
+  "label": "Calzado y running",
+  "match": {
+    "terms": [
+      "calzado",
+      "zapatilla",
+      "zapatillas",
+      "zapato",
+      "zapatos",
+      "bota",
+      "botas",
+      "sandalia",
+      "sandalias",
+      "running",
+      "trail",
+      "sneaker",
+      "sneakers",
+      "deportiva",
+      "deportivas",
+      "chancla",
+      "chanclas"
+    ],
+    "min_hits": 1
+  },
+  "expected": [
+    {
+      "key": "talla",
+      "label": "Tallas disponibles",
+      "question": "¿Qué talla debo elegir?",
+      "weight": 10,
+      "accept": [
+        "axis",
+        "attribute"
+      ],
+      "explain": "El tallaje es la duda número uno en calzado y la primera causa de devolución."
+    },
+    {
+      "key": "guia_tallas",
+      "label": "Guía de tallas o equivalencia",
+      "question": "¿Cómo tallan? ¿Pido mi talla habitual?",
+      "weight": 9,
+      "accept": [
+        "text"
+      ],
+      "text_patterns": [
+        "guia de tallas",
+        "tabla de tallas",
+        "equivalencia",
+        "talla grande",
+        "talla pequeno",
+        "tallan grande",
+        "tallan pequeno",
+        "longitud del pie",
+        "cm de pie",
+        "horma"
+      ],
+      "explain": "Tener el desplegable de tallas no es lo mismo que decirle al comprador CÓMO tallan. Es la carencia que más devoluciones genera."
+    },
+    {
+      "key": "material",
+      "label": "Material exterior",
+      "question": "¿De qué material está hecho?",
+      "weight": 8,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Determina transpirabilidad, durabilidad y cuidado."
+    },
+    {
+      "key": "peso",
+      "label": "Peso",
+      "question": "¿Cuánto pesa?",
+      "weight": 7,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "En calzado deportivo el peso es un criterio de compra directo."
+    },
+    {
+      "key": "impermeabilidad",
+      "label": "Resistencia al agua",
+      "question": "¿Es impermeable?",
+      "weight": 8,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "risk": true,
+      "explain": "Pregunta muy frecuente. Atención: afirmar impermeabilidad sin dato estructurado que lo respalde es un riesgo de conformidad, así que el asistente solo lo afirmará si existe el atributo.",
+      "requires_structured": true,
+      "text_patterns": [
+        "gore tex",
+        "impermeable",
+        "membrana impermeable",
+        "resistente al agua",
+        "waterproof"
+      ]
+    },
+    {
+      "key": "tipo_pisada",
+      "label": "Tipo de pisada",
+      "question": "¿Sirve para pisada pronadora?",
+      "weight": 7,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Criterio técnico decisivo en running; su ausencia manda al comprador a buscar fuera."
+    },
+    {
+      "key": "amortiguacion",
+      "label": "Amortiguación o drop",
+      "question": "¿Qué amortiguación tiene?",
+      "weight": 6,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Dato esperado por el comprador informado de running."
+    },
+    {
+      "key": "superficie",
+      "label": "Superficie recomendada",
+      "question": "¿Sirve para asfalto o solo para monte?",
+      "weight": 8,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Confundir asfalto y trail produce devoluciones y reseñas negativas."
+    },
+    {
+      "key": "color",
+      "label": "Color",
+      "question": "¿En qué colores está?",
+      "weight": 5,
+      "accept": [
+        "axis",
+        "attribute"
+      ],
+      "explain": "Si hay varios colores deben ser seleccionables, no estar solo descritos."
+    }
+  ]
+}

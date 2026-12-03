@@ -1,0 +1,115 @@
+{
+  "id": "cosmetica",
+  "label": "Cosmética y cuidado personal",
+  "match": {
+    "terms": [
+      "cosmetica",
+      "crema",
+      "serum",
+      "locion",
+      "champu",
+      "acondicionador",
+      "mascarilla",
+      "limpiador",
+      "tonico",
+      "protector solar",
+      "maquillaje",
+      "perfume",
+      "aceite facial",
+      "contorno de ojos",
+      "cuidado facial",
+      "cuidado corporal"
+    ],
+    "min_hits": 1
+  },
+  "expected": [
+    {
+      "key": "ingredientes",
+      "label": "Ingredientes (INCI)",
+      "question": "¿Qué ingredientes lleva?",
+      "weight": 10,
+      "accept": [
+        "text"
+      ],
+      "text_patterns": [
+        "ingredientes",
+        "inci",
+        "aqua",
+        "composicion"
+      ],
+      "risk": true,
+      "explain": "Obligatorio en la práctica para el comprador informado y para quien tiene alergias. Su ausencia bloquea la compra en este vertical."
+    },
+    {
+      "key": "capacidad",
+      "label": "Cantidad / formato",
+      "question": "¿Cuántos mililitros trae?",
+      "weight": 9,
+      "accept": [
+        "axis",
+        "attribute",
+        "text"
+      ],
+      "explain": "Sin el formato no se puede comparar precio por mililitro, que es como compra este cliente."
+    },
+    {
+      "key": "tipo_piel",
+      "label": "Tipo de piel o cabello indicado",
+      "question": "¿Sirve para piel sensible?",
+      "weight": 9,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "text_patterns": [
+        "piel sensible",
+        "piel grasa",
+        "piel seca",
+        "piel mixta",
+        "todo tipo de piel",
+        "cabello graso",
+        "cabello seco"
+      ],
+      "explain": "Es el criterio principal de selección en cosmética."
+    },
+    {
+      "key": "modo_de_uso",
+      "label": "Modo de uso",
+      "question": "¿Cómo se aplica?",
+      "weight": 7,
+      "accept": [
+        "text"
+      ],
+      "text_patterns": [
+        "modo de uso",
+        "aplicar",
+        "aplicacion",
+        "como usar",
+        "manana y noche"
+      ],
+      "explain": "Reduce dudas y reseñas negativas por uso incorrecto."
+    },
+    {
+      "key": "alergenos",
+      "label": "Alérgenos y advertencias",
+      "question": "¿Contiene alérgenos?",
+      "weight": 9,
+      "accept": [
+        "text"
+      ],
+      "risk": true,
+      "explain": "Información de salud. El asistente nunca la afirmará si no está explícita en la ficha."
+    },
+    {
+      "key": "origen",
+      "label": "Origen o fabricación",
+      "question": "¿Dónde está fabricado?",
+      "weight": 5,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Criterio de confianza creciente en este sector."
+    }
+  ]
+}

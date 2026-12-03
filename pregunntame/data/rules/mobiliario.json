@@ -1,0 +1,127 @@
+{
+  "id": "mobiliario",
+  "label": "Mobiliario y decoración",
+  "match": {
+    "terms": [
+      "mueble",
+      "muebles",
+      "mobiliario",
+      "silla",
+      "sillas",
+      "mesa",
+      "mesas",
+      "sofa",
+      "estanteria",
+      "armario",
+      "cama",
+      "colchon",
+      "escritorio",
+      "taburete",
+      "lampara",
+      "alfombra",
+      "decoracion"
+    ],
+    "min_hits": 1
+  },
+  "expected": [
+    {
+      "key": "dimensiones",
+      "label": "Medidas exactas",
+      "question": "¿Qué medidas tiene?",
+      "weight": 10,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Sin alto, ancho y fondo el comprador no puede saber si le cabe. Es la duda bloqueante del vertical."
+    },
+    {
+      "key": "material",
+      "label": "Material",
+      "question": "¿De qué está hecho?",
+      "weight": 9,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Madera maciza, chapado o aglomerado cambian por completo el valor percibido."
+    },
+    {
+      "key": "peso",
+      "label": "Peso",
+      "question": "¿Cuánto pesa?",
+      "weight": 6,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Relevante para transporte, montaje y para saber si se puede mover solo."
+    },
+    {
+      "key": "montaje",
+      "label": "Montaje requerido",
+      "question": "¿Viene montado?",
+      "weight": 9,
+      "accept": [
+        "text"
+      ],
+      "text_patterns": [
+        "montaje",
+        "se entrega montado",
+        "requiere montaje",
+        "facil montaje",
+        "instrucciones de montaje",
+        "herramientas incluidas"
+      ],
+      "explain": "Pregunta constante y causa frecuente de reseña negativa cuando sorprende al comprador."
+    },
+    {
+      "key": "capacidad",
+      "label": "Carga máxima",
+      "question": "¿Cuánto peso aguanta?",
+      "weight": 7,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "risk": true,
+      "explain": "Dato de seguridad en sillas, estanterías y camas: solo se afirma con atributo estructurado.",
+      "requires_structured": true,
+      "text_patterns": [
+        "carga maxima",
+        "kg de carga",
+        "peso maximo",
+        "soporta hasta"
+      ]
+    },
+    {
+      "key": "color",
+      "label": "Color o acabado",
+      "question": "¿En qué acabados está?",
+      "weight": 7,
+      "accept": [
+        "axis",
+        "attribute"
+      ],
+      "explain": "Si hay variantes deben ser seleccionables."
+    },
+    {
+      "key": "uso_recomendado",
+      "label": "Uso interior o exterior",
+      "question": "¿Se puede dejar fuera?",
+      "weight": 8,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "text_patterns": [
+        "interior",
+        "exterior",
+        "uso exterior",
+        "apto para exterior",
+        "resistente a la intemperie"
+      ],
+      "explain": "Confundir interior y exterior produce devoluciones y producto estropeado."
+    }
+  ]
+}

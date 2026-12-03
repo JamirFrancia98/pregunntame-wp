@@ -1,0 +1,157 @@
+{
+  "id": "ciclismo",
+  "label": "Ciclismo y deporte outdoor",
+  "match": {
+    "terms": [
+      "bicicleta",
+      "bici",
+      "ciclismo",
+      "mtb",
+      "btt",
+      "carretera",
+      "gravel",
+      "sillin",
+      "manillar",
+      "cuadro",
+      "horquilla",
+      "cadena",
+      "plato",
+      "cassette",
+      "pedal",
+      "pedales",
+      "casco",
+      "maillot",
+      "culotte",
+      "zapatilla ciclismo",
+      "mochila",
+      "tienda de campana",
+      "saco de dormir",
+      "escalada",
+      "montanismo"
+    ],
+    "min_hits": 1
+  },
+  "expected": [
+    {
+      "key": "compatibilidad",
+      "label": "Compatibilidad de estándar",
+      "question": "¿Es compatible con mi bici?",
+      "weight": 10,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "risk": true,
+      "explain": "Pasos de rosca, anchos de buje, estándares de pedalier y número de velocidades. Es la duda que más bloquea la compra en componentes.",
+      "requires_structured": true,
+      "text_patterns": [
+        "apto para",
+        "compatible con",
+        "encaja en",
+        "estandar",
+        "para llantas de",
+        "paso de rosca",
+        "recomendable para",
+        "recomendado para",
+        "sirve para",
+        "valido para",
+        "velocidades"
+      ]
+    },
+    {
+      "key": "talla",
+      "label": "Talla o medida",
+      "question": "¿Qué talla me corresponde?",
+      "weight": 9,
+      "accept": [
+        "axis",
+        "attribute"
+      ],
+      "explain": "Aplica tanto a cuadros como a ropa técnica y cascos."
+    },
+    {
+      "key": "peso",
+      "label": "Peso",
+      "question": "¿Cuánto pesa?",
+      "weight": 9,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "En ciclismo el peso es un criterio de compra de primer orden y el comprador lo busca siempre."
+    },
+    {
+      "key": "material",
+      "label": "Material",
+      "question": "¿Es carbono o aluminio?",
+      "weight": 8,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Determina precio percibido, rigidez y durabilidad."
+    },
+    {
+      "key": "dimensiones",
+      "label": "Medidas exactas",
+      "question": "¿Qué medidas tiene?",
+      "weight": 7,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Longitud, ancho, diámetro: imprescindibles para confirmar el encaje."
+    },
+    {
+      "key": "impermeabilidad",
+      "label": "Resistencia al agua",
+      "question": "¿Aguanta la lluvia?",
+      "weight": 7,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "risk": true,
+      "explain": "Muy preguntado en ropa y equipaje. Solo se afirma con atributo estructurado.",
+      "requires_structured": true,
+      "text_patterns": [
+        "impermeable",
+        "resistente al agua",
+        "waterproof"
+      ]
+    },
+    {
+      "key": "certificaciones",
+      "label": "Certificación de seguridad",
+      "question": "¿Está certificado?",
+      "weight": 8,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "risk": true,
+      "explain": "En cascos y protecciones es información de seguridad: jamás se infiere del texto.",
+      "requires_structured": true,
+      "text_patterns": [
+        "ce",
+        "certificacion",
+        "certificado",
+        "cpsc",
+        "en 1078",
+        "homologado",
+        "norma en"
+      ]
+    },
+    {
+      "key": "uso_recomendado",
+      "label": "Uso o disciplina recomendada",
+      "question": "¿Para qué tipo de uso sirve?",
+      "weight": 7,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Carretera, gravel, enduro o descenso no son intercambiables."
+    }
+  ]
+}

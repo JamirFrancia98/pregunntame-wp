@@ -1,0 +1,154 @@
+{
+  "id": "recambios",
+  "label": "Recambios y repuestos",
+  "match": {
+    "terms": [
+      "recambio",
+      "recambios",
+      "repuesto",
+      "repuestos",
+      "pieza",
+      "piezas",
+      "despiece",
+      "filtro",
+      "filtros",
+      "pastilla de freno",
+      "amortiguador",
+      "bujia",
+      "bujias",
+      "correa",
+      "rodamiento",
+      "junta",
+      "kit de distribucion",
+      "automocion",
+      "coche",
+      "moto",
+      "nautica",
+      "industrial",
+      "maquinaria"
+    ],
+    "min_hits": 1
+  },
+  "expected": [
+    {
+      "key": "compatibilidad",
+      "label": "Compatibilidad / aplicación",
+      "question": "¿Sirve para mi modelo?",
+      "weight": 10,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "risk": true,
+      "explain": "Es LA pregunta de esta categoría. Sin una lista de compatibilidad estructurada el asistente no podrá confirmar nada y el comprador se irá a buscarlo a otro sitio. Es también la causa principal de devoluciones caras.",
+      "requires_structured": true,
+      "text_patterns": [
+        "aplicacion",
+        "apto para",
+        "compatible con",
+        "modelos compatibles",
+        "valido para"
+      ]
+    },
+    {
+      "key": "referencia_oem",
+      "label": "Referencia original (OEM) o equivalencias",
+      "question": "¿Qué referencia original sustituye?",
+      "weight": 9,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "text_patterns": [
+        "oem",
+        "referencia original",
+        "equivalente a",
+        "sustituye a",
+        "cross reference",
+        "numero de parte"
+      ],
+      "explain": "El comprador técnico busca por referencia. Sin ella, no te encuentra ni te compara."
+    },
+    {
+      "key": "marca",
+      "label": "Marca del recambio",
+      "question": "¿Es original o equivalente?",
+      "weight": 8,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Original frente a equivalente es una decisión de compra, no un detalle."
+    },
+    {
+      "key": "dimensiones",
+      "label": "Medidas",
+      "question": "¿Qué medidas tiene?",
+      "weight": 8,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "En piezas, las medidas son a menudo el único modo de confirmar el encaje."
+    },
+    {
+      "key": "material",
+      "label": "Material",
+      "question": "¿De qué material es?",
+      "weight": 6,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Determina durabilidad y resistencia a corrosión o temperatura."
+    },
+    {
+      "key": "certificaciones",
+      "label": "Homologación o normativa",
+      "question": "¿Está homologado?",
+      "weight": 7,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "risk": true,
+      "explain": "Afirmación de riesgo: solo se puede sostener con un atributo estructurado, nunca inferida del texto.",
+      "requires_structured": true,
+      "text_patterns": [
+        "certificado",
+        "ece",
+        "homologado",
+        "iso",
+        "norma"
+      ]
+    },
+    {
+      "key": "garantia",
+      "label": "Garantía",
+      "question": "¿Qué garantía tiene?",
+      "weight": 6,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "En recambios la garantía pesa mucho en la decisión."
+    },
+    {
+      "key": "contenido_kit",
+      "label": "Contenido del kit",
+      "question": "¿Qué incluye exactamente?",
+      "weight": 7,
+      "accept": [
+        "text"
+      ],
+      "text_patterns": [
+        "incluye",
+        "contenido del kit",
+        "se compone de",
+        "unidades por",
+        "pack de"
+      ],
+      "explain": "Si es un kit o un pack, no saber cuántas unidades vienen bloquea la compra."
+    }
+  ]
+}

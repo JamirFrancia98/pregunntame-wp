@@ -1,0 +1,145 @@
+{
+  "id": "electronica",
+  "label": "Electrónica y componentes",
+  "match": {
+    "terms": [
+      "electronica",
+      "componente",
+      "componentes",
+      "cable",
+      "cargador",
+      "bateria",
+      "fuente de alimentacion",
+      "placa",
+      "sensor",
+      "modulo",
+      "adaptador",
+      "disco duro",
+      "ssd",
+      "memoria ram",
+      "monitor",
+      "camara",
+      "altavoz",
+      "auricular",
+      "auriculares",
+      "router",
+      "switch",
+      "led",
+      "iluminacion"
+    ],
+    "min_hits": 1
+  },
+  "expected": [
+    {
+      "key": "compatibilidad",
+      "label": "Compatibilidad",
+      "question": "¿Es compatible con mi equipo?",
+      "weight": 10,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "risk": true,
+      "explain": "Conector, protocolo, sistema operativo o modelo soportado. Es la duda bloqueante de la categoría.",
+      "requires_structured": true,
+      "text_patterns": [
+        "compatible con",
+        "requiere",
+        "soporta",
+        "valido para"
+      ]
+    },
+    {
+      "key": "voltaje",
+      "label": "Voltaje / alimentación",
+      "question": "¿Qué voltaje necesita?",
+      "weight": 9,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Dato técnico imprescindible y causa frecuente de devolución."
+    },
+    {
+      "key": "potencia",
+      "label": "Potencia o consumo",
+      "question": "¿Cuánta potencia tiene?",
+      "weight": 8,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Determina si sirve para el uso previsto."
+    },
+    {
+      "key": "capacidad",
+      "label": "Capacidad",
+      "question": "¿Qué capacidad tiene?",
+      "weight": 8,
+      "accept": [
+        "axis",
+        "attribute",
+        "text"
+      ],
+      "explain": "Capacidad de batería, almacenamiento o memoria."
+    },
+    {
+      "key": "dimensiones",
+      "label": "Dimensiones",
+      "question": "¿Qué tamaño tiene?",
+      "weight": 7,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Determina si encaja físicamente donde el comprador lo necesita."
+    },
+    {
+      "key": "contenido_caja",
+      "label": "Contenido de la caja",
+      "question": "¿Qué incluye?",
+      "weight": 8,
+      "accept": [
+        "text"
+      ],
+      "text_patterns": [
+        "incluye",
+        "contenido de la caja",
+        "en el paquete",
+        "se suministra con",
+        "viene con"
+      ],
+      "explain": "Si no dice si trae cable o fuente, el comprador asume lo peor o pregunta."
+    },
+    {
+      "key": "certificaciones",
+      "label": "Certificaciones",
+      "question": "¿Tiene marcado CE?",
+      "weight": 7,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "risk": true,
+      "explain": "Afirmación regulatoria: solo con atributo estructurado.",
+      "requires_structured": true,
+      "text_patterns": [
+        "certificado",
+        "fcc",
+        "marcado ce",
+        "rohs"
+      ]
+    },
+    {
+      "key": "garantia",
+      "label": "Garantía",
+      "question": "¿Cuánta garantía tiene?",
+      "weight": 6,
+      "accept": [
+        "attribute",
+        "text"
+      ],
+      "explain": "Pesa especialmente en electrónica de precio medio y alto."
+    }
+  ]
+}
